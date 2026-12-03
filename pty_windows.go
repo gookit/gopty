@@ -101,7 +101,7 @@ type winPty struct {
 	code    int
 	waitErr error
 
-	lastRead atomic.Int64 // UnixNano of the last Read that returned data; 0 = none yet
+	lastRead atomic.Int64  // UnixNano of the last Read that returned data; 0 = none yet
 	readEnd  chan struct{} // closed when a Read first fails (EOF/error/closed)
 	readOnce sync.Once
 }

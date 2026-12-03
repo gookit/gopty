@@ -63,12 +63,12 @@ type Session struct {
 	t *testing.T
 	p gopty.Pty
 
-	mu         sync.Mutex
-	buf        bytes.Buffer
-	raw        bytes.Buffer
-	reaped     bool // the child has been waited for
-	code       int
-	werr       error
+	mu     sync.Mutex
+	buf    bytes.Buffer
+	raw    bytes.Buffer
+	reaped bool // the child has been waited for
+	code   int
+	werr   error
 
 	exitOnce   sync.Once
 	exited     chan struct{} // closed when the child has been reaped
